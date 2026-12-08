@@ -34,6 +34,7 @@ Elfeed-color
 
 * Introduction::
 * How it works::
+* Auto tagging::
 * Too much hunting@comma{} too much code.: Too much hunting too much code. 
 * The macro::
 * Another macro::
@@ -52,6 +53,7 @@ Colorize your Elfeed.
 @menu
 * Introduction::
 * How it works::
+* Auto tagging::
 * Too much hunting@comma{} too much code.: Too much hunting too much code. 
 * The macro::
 * Another macro::
@@ -105,6 +107,18 @@ Here we make one for @samp{Emacs}.
 (push '(Emacs elfeed-face-tag-Emacs)
       elfeed-search-face-alist)
 @end lisp
+
+@node Auto tagging
+@section Auto tagging
+
+I use @samp{Elfeed-org} which allows you to manage your RSS feeds in an @samp{Org}
+file. One of the nice things it does@comma{} is turn regular @samp{Org} tags into auto
+tags for @samp{Elfeed}. Just put your @strong{:tag:} next to your feed or at it's
+group heading and the tags will be applied. They also apply
+hierarchically so you can group things together and they inherit the
+tags of their parents.
+
+It works super and it is so easy to do and maintain.
 
 @node Too much hunting too much code
 @section Too much hunting@comma{} too much code.

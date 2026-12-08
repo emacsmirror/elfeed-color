@@ -47,6 +47,17 @@ Here we make one for =Emacs=.
       elfeed-search-face-alist)
 #+end_src
 
+** Auto tagging
+
+I use =Elfeed-org= which allows you to manage your RSS feeds in an =Org=
+file. One of the nice things it does, is turn regular =Org= tags into auto
+tags for =Elfeed=. Just put your *:tag:* next to your feed or at it's
+group heading and the tags will be applied. They also apply
+hierarchically so you can group things together and they inherit the
+tags of their parents.
+
+It works super and it is so easy to do and maintain.
+
 ** Too much hunting, too much code.
 
 This did take a bit of hunting to find. I'm going to forget it soon.
