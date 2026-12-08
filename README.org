@@ -1,8 +1,142 @@
-* elfeed-color
-nil
+* Elfeed-color
+
+Colorize your Elfeed.
+
+
 ** Introduction
-** Overview
-** Configuration
-** Modes
-** Functions
-** Summary
+
+Lots of people have colorized their Elfeed according to the tags
+assigned to an article. It's not difficult to do once you find one
+of the scarce examples of how to do it.
+
+All it consists of is creating a new face with =Defface=, and then telling
+Elfeed about it while also telling it which tag that the face is for.
+
+It's not difficult, but it is tedious and error prone.
+
+** How it works
+
+So this took a bit of searching to find, and it's simple, but it's also
+a bit of code for just giving one Elfeed tag a color. First create the
+new face with a foreground color. Then tell Elfeed about it by putting
+it in its =elfeed-search-face-alist= which tells Elfeed which face to use
+for each tag. The tag is an emacs symbol, and the face is like any
+other. You can of course change other things besides the foreground
+color, but that's enough for me.
+
+There are a few complicated bits, if you are curious then go read the
+help for =defface= and the =face-spec= can be found in =defining-faces= in the
+emacs manual. There is a link to the proper place in the manual in the
+=defface= help.
+
+The idea is simple, make a face with a unique name for =Elfeed= and
+the tag. The put the tag and the new face into =elfeed-search-face-alist=.
+
+Of course there are a gazillion attributes you could set on a face. But
+in a full feed of articles, the foreground color seems like more than enough.
+
+Here we make one for =Emacs=.
+
+#+begin_src elisp
+(defface elfeed-face-tag-Emacs
+  '((t :foreground "#5588BB"))
+  "This is a custom font face for the Emacs tag in Elfeed."
+  :group 'elfeed)
+
+(push '(Emacs elfeed-face-tag-Emacs)
+      elfeed-search-face-alist)
+#+end_src
+
+** Too much hunting, too much code.
+
+This did take a bit of hunting to find. I'm going to forget it soon.
+I'd rather that it be well managed before I do.
+
+I don't mind a bit of code for things like this. But it is error prone,
+and when I have 10, 15 or more of these they get rather lengthy with a
+bunch of chunky code that looks all the same. My eyes glaze over when I
+see stuff like this.
+
+ The errors are also real, getting the names to match without typos, I
+ can tell you I messed that up pretty quickly.
+
+ So I decided to fix it.
+
+** The macro
+
+=Elfeed-color= gives us two ways to make all of this easier to manage
+and look at.
+
+The =Elfeed-color-mk-tag-face= macro takes a tag and a color. It's a long
+name but it does what it says. This sets the color for anything tagged with
+=Emacs= to a blue.
+
+#+begin_src elisp
+(elfeed-color-mk-tag-face 'Emacs "#5588BB")
+#+end_src
+
+So much nicer to look a stack of those than all that other code!
+
+** Another macro
+
+So doing a bunch of =elfeed-color-mk-tag-face= calls is ok, but the use
+case is that everyone is going to have several if not many tags they
+want different colors for.  The answer is a function that takes a list
+of tags and colors.
+
+** Elfeed-color-mk-tag-faces
+
+This is even nicer yet. Just provide a list of cons, with the tags and colors.
+Don't forget the *DOTs*.
+
+#+begin_src elisp
+(elfeed-color-mk-tag-faces
+ '((Language . "#8800CC")
+   (Daily .        "#4466BB")
+   (Articles .    "#448888")
+   (Flute .         "#009900")
+   (Emacs .     "#5588BB")
+   (Linux .        "#00AA77")
+   (Unix .         "#00CC99")
+   (Obs .         "#667788")
+   (News .       "#0088AA")
+   (BD .           "#BB66BB")))
+#+end_src
+
+** Installation
+
+For now, this is only available from my Codeberg repository. You can pull
+directly from there using =Use-package= or =Straight= or =Package-vc=.
+
+*M-x package-vc-install*  will prompt for the Url.
+
+https://codeberg.org/ZeniesQis/elfeed-color.git
+
+Configuration goes something like this.
+
+#+begin_src elisp
+(require 'elfeed-color
+
+(elfeed-color-mk-tag-faces
+ '((Language . "#8800CC")
+   (Daily .        "#4466BB")
+   (Articles .    "#448888")
+   (Flute .         "#009900")
+   (Emacs .     "#5588BB")
+   (Linux .        "#00AA77")
+   (Unix .         "#00CC99")
+   (Obs .         "#667788")
+   (News .       "#0088AA")
+   (BD .           "#BB66BB")))
+#+end_src
+
+** Conclusion
+
+I hope this helpful to someone. At least there is one more place on the
+internet where setting colors according to your Elfeed tags can be
+found. This simplifies all the code, and will make it easier to maintain
+in the future.
+
+Enjoy coloring your Elfeed!
+
+Zenie
