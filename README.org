@@ -1,0 +1,8 @@
+* elfeed-color
+nil
+** Introduction
+** Overview
+** Configuration
+** Modes
+** Functions
+** Summary
