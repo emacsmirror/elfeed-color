@@ -108,9 +108,14 @@ Don't forget the *DOTs*.
 For now, this is only available from my Codeberg repository. You can pull
 directly from there using =Use-package= or =Straight= or =Package-vc=.
 
-*M-x package-vc-install*  will prompt for the Url.
+#+begin-src
+(package-vc-install "https://codeberg.org/ZeniesQis/elfeed-color.git"
+                                :latest-version
+                                'Git
+                                'elfeed-color)
+#+end_src
 
-https://codeberg.org/ZeniesQis/elfeed-color.git
+Https://codeberg.org/ZeniesQis/elfeed-color.git
 
 Configuration goes something like this.
 
