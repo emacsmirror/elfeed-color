@@ -6,7 +6,7 @@
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/
-;; Version: 0.1
+;; Version: 0.2
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;; separator: -
 
@@ -67,7 +67,7 @@ TAG should be the elfeed tag symbol and color is an RGB color string."
 (defun elfeed-color-mk-tag-faces (tag-colors)
   "Given a list of TAG-COLORS cons, create elfeed tag faces.
 The list should be pairs of cons with the elfeed tag symbol and
-the string color code.  '((Emacs . \="#009999\=")...)."
+the #RGB color code as a string."
   (with-current-buffer (get-buffer-create "*temp*")
     (insert
      (mapconcat (lambda (tc)
