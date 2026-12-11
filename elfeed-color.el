@@ -6,7 +6,7 @@
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/
-;; Version: 0.4
+;; Version: 0.5
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;; separator: -
 
@@ -75,6 +75,20 @@ the #RGB color code as a string."
                 tag-colors "\n"))
     (eval-buffer))
   (kill-buffer "*temp*"))
+
+(defun elfeed-color-mk-tag-faces (tag-colors)
+  "Given a list of TAG-COLORS cons, create elfeed tag faces.
+The list should be pairs of cons with the elfeed tag symbol and
+the #RGB color code as a string."
+  (eval
+   (read
+    (concat "(progn "
+            (mapconcat
+             (lambda (tc)
+               (format "(elfeed-color-mk-tag-face %s \"%s\")" (car tc) (cdr tc)))
+             tag-colors "\n")
+            ")"))))
+
 
 (provide 'elfeed-color)
 ;;; elfeed-color.el ends here.
