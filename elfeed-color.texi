@@ -14,7 +14,7 @@
 @finalout
 @titlepage
 @title 
-@author Erica Lina Qi
+@author Erica Lina Qi (Zenie) <EricaLinaQi@@posteo.com>
 @end titlepage
 
 @contents
@@ -39,7 +39,7 @@ Elfeed-color
 * The macro::
 * Another macro::
 * Elfeed-color-mk-tag-faces::
-* Installation::
+* Installation.: Installation. 
 * Conclusion::
 
 @end detailmenu
@@ -58,7 +58,7 @@ Colorize your Elfeed.
 * The macro::
 * Another macro::
 * Elfeed-color-mk-tag-faces::
-* Installation::
+* Installation.: Installation. 
 * Conclusion::
 @end menu
 
@@ -181,19 +181,13 @@ Don't forget the @strong{DOTs}.
 @end lisp
 
 @node Installation
-@section Installation
+@section Installation.
 
-For now@comma{} this is only available from my Codeberg repository. You can pull
-directly from there using @samp{Use-package} or @samp{Straight} or @samp{Package-vc}.
+Elfeed-color is available on my @samp{Zelpa} package archive.
+Follow the directions here at @uref{https://zeniesqis.codeberg.page/zelpa/, ZeniesQis.codeberg.page/zelpa}
+to add it to your @samp{package-archives-alist}.
 
-#+begin-src
-(package-vc-install "@uref{https://codeberg.org/ZeniesQis/elfeed-color.git}"
-                                :latest-version
-                                'Git
-                                'elfeed-color)
-#+end@math{_src}
-
-@uref{Https://codeberg.org/ZeniesQis/elfeed-color.git}
+Then install as normal using @samp{package-install}@comma{} @samp{list-packages} or @samp{use-package}.
 
 Configuration goes something like this.
 

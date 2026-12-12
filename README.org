@@ -114,19 +114,13 @@ Don't forget the *DOTs*.
    (BD .           "#BB66BB")))
 #+end_src
 
-** Installation
+** Installation.
 
-For now, this is only available from my Codeberg repository. You can pull
-directly from there using =Use-package= or =Straight= or =Package-vc=.
+Elfeed-color is available on my =Zelpa= package archive.
+Follow the directions here at [[https://zeniesqis.codeberg.page/zelpa/][ZeniesQis.codeberg.page/zelpa]]
+to add it to your =package-archives-alist=.
 
-#+begin-src
-(package-vc-install "https://codeberg.org/ZeniesQis/elfeed-color.git"
-                                :latest-version
-                                'Git
-                                'elfeed-color)
-#+end_src
-
-Https://codeberg.org/ZeniesQis/elfeed-color.git
+Then install as normal using =package-install=, =list-packages= or =use-package=.
 
 Configuration goes something like this.
 
