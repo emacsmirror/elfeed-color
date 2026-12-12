@@ -1,4 +1,4 @@
-;;; elfeed-color.el  --- Make tag faces for Elfeed   -*- lexical-binding:t  -*-
+;;; elfeed-color.el --- Make tag faces for Elfeed  -*- lexical-binding: t  -*-
 
 ;; Copyright (C) 2026  Erica Lina Qi (Zenie) <EricaLinaQi@posteo.com>
 
