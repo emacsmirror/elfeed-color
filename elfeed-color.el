@@ -3,10 +3,10 @@
 ;; Copyright (C) 2026  Erica Lina Qi (Zenie) <EricaLinaQi@posteo.com>
 
 ;; Author: Erica Lina Qi (Zenie) <EricaLinaQi@posteo.com> <erica@Abeille>
-;; Package-Requires: ((emacs "29.1")(elfeed "0.1"))
+;; Package-Requires: ((emacs "29.1") (elfeed "20261114.2045"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/
-;; Version: 0.6
+;; Version: 7
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;; separator: -
 
